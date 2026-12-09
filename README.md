@@ -30,8 +30,11 @@ MVP web em HTML, CSS e JavaScript que analisa feedback de jogadores usando 3 ser
 | `Object.entries().map().join()` e `.slice().reverse()` no histórico | Encadeamento de métodos de array no lugar de laços `for` |
 
 **Na interface (`index.html` e `style.css`)**
-|Criação do css|
+
+Criação do CSS.
+
 | Aviso de IA fixo no topo (`position: sticky`) | Posicionamento em CSS|
+
 | Resultados montados com template string e `innerHTML` + `prepend` | Forma diferente da que eu usava (`createElement` + `textContent`) e exige o cuidado com o `escapar()` |
 
 
