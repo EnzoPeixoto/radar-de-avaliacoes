@@ -1,0 +1,93 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Radar de Avaliações</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+  <!-- Cabeçalho -->
+  <header>
+    <h1>Radar de Avaliações</h1>
+    <p>Analise feedback de jogadores em texto, voz e imagem com IA</p>
+  </header>
+
+  <!-- Aviso fixo de uso de IA -->
+  <div class="aviso-ia">
+    ⚠️ Os resultados são gerados por IA e podem conter erros. Sempre revise antes de tomar decisões.
+    Os dados enviados vão para a API da OpenAI. Este sistema só analisa feedback de jogos
+  </div>
+
+  <main>
+
+    <!-- Configuração da chave da API -->
+    <section class="cartao">
+      <h2>1. Chave da API</h2>
+      <p class="dica">Digite sua chave da OpenAI. Ela fica só na memória desta página e some ao recarregar</p>
+      <input type="password" id="chave" placeholder="sk-...">
+    </section>
+
+    <!-- Serviço 2: áudio -->
+    <section class="cartao">
+      <h2>2. Feedback em áudio <span class="selo">Serviço de áudio</span></h2>
+      <p class="dica">Envie um áudio de um jogador. A transcrição vai para a caixa de texto abaixo. Só use áudios com autorização de quem gravou</p>
+      <input type="file" id="entradaAudio" accept="audio/*">
+      <button onclick="transcreverAudio()">Transcrever áudio</button>
+    </section>
+
+    <!-- Serviço 1: texto -->
+    <section class="cartao">
+      <h2>3. Avaliações em texto <span class="selo">Serviço de texto (LLM)</span></h2>
+      <p class="dica">Cole as avaliações, uma por linha. Evite colocar nomes, e-mails ou telefones</p>
+      <textarea id="entradaTexto" rows="7" placeholder="Ex.: O jogo trava toda vez que entro na fase 3&#10;Gráficos lindos, amei a trilha sonora&#10;Muito caro pelo conteúdo que tem"></textarea>
+      <div id="alertaDados" class="alerta escondido">
+        🔒 Encontramos possíveis dados pessoais no texto (e-mail, CPF, telefone ou cartão). Eles serão removidos antes do envio
+      </div>
+      <button onclick="analisarTexto()">Analisar avaliações</button>
+    </section>
+
+    <!-- Serviço 3: imagem -->
+    <section class="cartao">
+      <h2>4. Print de bug <span class="selo">Serviço de visão</span></h2>
+      <p class="dica">Envie um print do jogo mostrando um problema</p>
+      <input type="file" id="entradaImagem" accept="image/png, image/jpeg, image/webp">
+      <label class="check">
+        <input type="checkbox" id="confirmaPrivacidade">
+        Confirmo que a imagem não mostra rostos, nomes de usuário ou conversas privadas
+      </label>
+      <button onclick="analisarImagem()">Analisar print</button>
+    </section>
+
+    <!-- Área de carregamento e erros -->
+    <div id="carregando" class="carregando escondido">Processando...</div>
+    <div id="erro" class="erro escondido"></div>
+
+    <!-- Resultados -->
+    <section class="cartao">
+      <h2>Resultados</h2>
+      <div id="resultados">
+        <p class="vazio">Nenhum resultado ainda</p>
+      </div>
+    </section>
+
+    <!-- Histórico da sessão -->
+    <section class="cartao">
+      <h2>Histórico da sessão</h2>
+      <p class="dica">Fica salvo só enquanto esta aba estiver aberta</p>
+      <ul id="historico">
+        <li class="vazio">Nada por aqui ainda</li>
+      </ul>
+      <button class="secundario" onclick="limparHistorico()">Apagar histórico</button>
+    </section>
+
+  </main>
+
+  <footer>
+    MVP acadêmico · A IA ajuda a organizar, mas quem decide é a equipe
+  </footer>
+
+  <script src="script.js"></script>
+</body>
+</html>
